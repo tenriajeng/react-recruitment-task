@@ -38,3 +38,14 @@ export async function listUserReposPage(
         throw new Error(rateMsg ?? `Failed to load repositories: ${status} ${statusText}`);
     }
 }
+
+export async function getUser(username: string, signal?: AbortSignal): Promise<GitHubUser> {
+    try {
+        const res = await api.get<GitHubUser>(`/users/${encodeURIComponent(username)}`, { signal });
+        return res.data as GitHubUser;
+    } catch (error) {
+        const { status, statusText, headers } = normalizeAxiosError(error);
+        const rateMsg = getRateLimitErrorMessage(status, headers);
+        throw new Error(rateMsg ?? `Failed to load user: ${status} ${statusText}`);
+    }
+}

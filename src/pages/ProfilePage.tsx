@@ -1,5 +1,5 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { useUser, useUserRepos } from '@/hooks';
+import { useUserByUsername, useUserRepos } from '@/hooks';
 import { UserProfileCard } from '@/components/UserProfileCard';
 import RepoList from '@/components/RepoList';
 import { Button } from '@/components/ui/button';
@@ -10,13 +10,11 @@ export function ProfilePage() {
     const navigate = useNavigate();
 
     const {
-        data: usersData = [],
+        data: user,
         isLoading: userLoading,
         isError: userIsError,
         error: userError,
-    } = useUser(username ?? '');
-
-    const user = usersData.find((u) => u.login.toLowerCase() === username?.toLowerCase()) || usersData[0];
+    } = useUserByUsername(username);
 
     const {
         data: reposData = [],
@@ -28,11 +26,12 @@ export function ProfilePage() {
         isFetchingNextPage,
     } = useUserRepos(user?.login);
 
-    if (userLoading) {
+    // If the username from route params is not ready yet, show a lightweight skeleton
+    if (!username) {
         return (
             <div className="space-y-6">
                 <div className="flex items-center space-x-4">
-                    <Button variant="ghost" onClick={() => navigate('/')}>
+                    <Button variant="ghost" onClick={() => navigate('/') }>
                         <ArrowLeft className="h-4 w-4" />
                         Back to Search
                     </Button>
@@ -52,11 +51,60 @@ export function ProfilePage() {
         );
     }
 
-    if (userIsError || !user) {
+    if (userLoading) {
         return (
             <div className="space-y-6">
                 <div className="flex items-center space-x-4">
-                    <Button variant="ghost" onClick={() => navigate('/')}>
+                    <Button variant="ghost" onClick={() => navigate('/') }>
+                        <ArrowLeft className="h-4 w-4" />
+                        Back to Search
+                    </Button>
+                </div>
+                <div className="animate-pulse">
+                    <div className="rounded-lg border bg-card p-6">
+                        <div className="flex items-center space-x-4">
+                            <div className="h-16 w-16 rounded-full bg-muted"></div>
+                            <div className="flex-1 space-y-2">
+                                <div className="h-6 bg-muted rounded w-32"></div>
+                                <div className="h-4 bg-muted rounded w-24"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    // If username is present but user data isn't ready yet, show skeleton
+    if (!user) {
+        return (
+            <div className="space-y-6">
+                <div className="flex items-center space-x-4">
+                    <Button variant="ghost" onClick={() => navigate('/') }>
+                        <ArrowLeft className="h-4 w-4" />
+                        Back to Search
+                    </Button>
+                </div>
+                <div className="animate-pulse">
+                    <div className="rounded-lg border bg-card p-6">
+                        <div className="flex items-center space-x-4">
+                            <div className="h-16 w-16 rounded-full bg-muted"></div>
+                            <div className="flex-1 space-y-2">
+                                <div className="h-6 bg-muted rounded w-32"></div>
+                                <div className="h-4 bg-muted rounded w-24"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    if (userIsError) {
+        return (
+            <div className="space-y-6">
+                <div className="flex items-center space-x-4">
+                    <Button variant="ghost" onClick={() => navigate('/') }>
                         <ArrowLeft className="h-4 w-4" />
                         Back to Search
                     </Button>

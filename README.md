@@ -68,6 +68,7 @@ npm run preview
 Endpoints used in this project:
 
 - Search users: GET `/search/users` — https://docs.github.com/en/rest/search/search?apiVersion=2022-11-28
+- Get user profile: GET `/users/{username}`
 - List repositories for a user: GET `/users/{username}/repos` — https://docs.github.com/en/rest/repos/repos
 
 ## Environment Variables
