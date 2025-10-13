@@ -4,7 +4,7 @@ Find GitHub users and browse their repositories. Built with React + TypeScript.
 
 ## Live Demo
 
-- https://tenriajeng.github.io/github-user-profile-search
+- https://react-recruitment-task-ivory.vercel.app/
 
 ## Features
 
@@ -44,8 +44,8 @@ Notes:
 
 ```bash
 # clone
-git clone https://github.com/tenriajeng/github-user-profile-search.git
-cd github-user-profile-search
+git clone https://github.com/tenriajeng/react-recruitment-task.git
+cd react-recruitment-task
 
 # install
 npm install
